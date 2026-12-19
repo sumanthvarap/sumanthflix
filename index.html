@@ -315,7 +315,7 @@ footer .q a{text-decoration:underline}
   #toast{bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 }
 </style>
-<style>/* swipe fix */.track{pointer-events:auto!important;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y;overscroll-behavior-x:contain}.track>*{touch-action:pan-x pan-y}.track img{-webkit-user-drag:none;user-select:none}</style></head>
+<style>/* swipe fix */.track{pointer-events:auto!important;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y;overscroll-behavior-x:contain}.track>*{touch-action:pan-x pan-y}.track img{-webkit-user-drag:none;user-select:none}</style><style>/* netflix title overlay */.player-top{align-items:flex-start}.player-top h2{border-left:6px solid #e50914;padding-left:14px;font-size:clamp(20px,3.4vw,34px);font-weight:800;letter-spacing:.04em;line-height:1.05;text-transform:uppercase}.player-mark{position:absolute;right:22px;bottom:64px;z-index:5;width:38px;height:38px;background:rgba(0,0,0,.55);color:#e50914;font-family:"Bebas Neue",sans-serif;font-size:34px;line-height:40px;text-align:center;pointer-events:none}</style></head>
 <body>
 
 <!-- profile gate -->
@@ -465,6 +465,7 @@ footer .q a{text-decoration:underline}
     </button>
     <h2 id="playerTitle"></h2>
   </div>
+  <div class="player-mark">S</div>
   <video id="playerVideo" controls playsinline preload="auto"></video>
 </div>
 
@@ -1000,7 +1001,7 @@ function openPlayer(id){
   var f=filmById(id); if(!f) return;
   closeModal();
   state.current=f;
-  $('#playerTitle').textContent=f.title+'  ·  '+f.place;
+  $('#playerTitle').textContent=f.title.toUpperCase();
   playerVideo.poster=f.poster;
   playerVideo.src=f.video;
   $('#player').classList.add('on');
