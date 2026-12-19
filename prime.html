@@ -44,5 +44,13 @@ function play(f){ptitle.textContent=f.title;pv.src=f.src;player.style.display='b
 heroPlay.onclick=()=>play(hero);
 close.onclick=()=>{pv.pause();player.style.display='none'};
 const ROWS=[['Included with Prime',FILMS],['Trending Travel Films',[...FILMS].reverse()],['Hyderabad Stories',FILMS.filter(f=>f.place.includes('Hyderabad'))],['Temples & Sacred Places',FILMS.filter(f=>/Temple|Mantralayam/.test(f.title+f.place))],['Recommended Movies',FILMS.slice(2).concat(FILMS.slice(0,2))]];
-rows.innerHTML=ROWS.filter(r=>r[1].length).map(([t,fs])=>`<section class="row"><h2><span>prime</span> ${t}</h2><div class="track">${fs.map(f=>`<article class="card" onclick='play(FILMS.find(x=>x.id=="${"${f.id}"}"))'><div class="img"><span class="badge">prime</span><img src="${"${f.poster}"}"></div><h3>${"${f.title}"}</h3><p>${"${f.place}"} • Included with Prime</p></article>`).join('')}</div></section>`).join('');
+ROWS.filter(r=>r[1].length).forEach(([title,fs])=>{
+ const sec=document.createElement('section');sec.className='row';
+ sec.innerHTML='<h2><span>prime</span> '+title+'</h2>';
+ const track=document.createElement('div');track.className='track';
+ fs.forEach(f=>{const a=document.createElement('article');a.className='card';a.onclick=()=>play(f);
+  a.innerHTML='<div class="img"><span class="badge">prime</span><img></div><h3></h3><p></p>';
+  a.querySelector('img').src=f.poster;a.querySelector('h3').textContent=f.title;
+  a.querySelector('p').textContent=f.place+' • Included with Prime';track.appendChild(a)});
+ sec.appendChild(track);rows.appendChild(sec)});
 </script></body></html>
