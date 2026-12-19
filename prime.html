@@ -23,7 +23,7 @@ nav{display:flex;gap:18px;font-size:15px;color:#d5dbe0}nav span:first-child{colo
 #player{position:fixed;inset:0;background:#000;z-index:100;display:none}#player video{width:100%;height:100%}
 #close{position:absolute;top:16px;right:16px;z-index:2;background:#000a;color:#fff;border:0;border-radius:50%;width:44px;height:44px;font-size:22px;cursor:pointer}
 .ptitle{position:absolute;top:20px;left:20px;z-index:2;font-size:22px;font-weight:700;border-left:5px solid #00a8e1;padding-left:12px;text-transform:uppercase}
-@media(max-width:700px){nav{display:none}.hero{height:72vh}}
+@media(max-width:700px){nav{display:flex;gap:10px;font-size:12px}header{gap:12px}.logo{font-size:17px}.hero{height:72vh}}
 </style></head><body>
 <header><div class="logo">sumanth <b>prime video</b><small>⌒ TRAVEL FILMS</small></div>
 <nav><span>Home</span><span>Movies</span><span>TV Shows</span><span>Live TV</span><span>Categories</span></nav>
@@ -40,9 +40,9 @@ const FILMS=[{"id": "two-speeds", "title": "Hyderabad, Two Speeds", "place": "Hy
 const hero=FILMS[0];
 heroV.src=hero.src;heroT.textContent=hero.title;heroP.textContent=hero.place;
 heroD.textContent='Hyderabad at two speeds — the city waking up, and the city in full motion. A travel film by Sumanth Varap.';
-function play(f){ptitle.textContent=f.title;pv.src=f.src;player.style.display='block';pv.play()}
+function play(f){var P=document.getElementById('player'),V=document.getElementById('pv');document.getElementById('ptitle').textContent=f.title;V.innerHTML='';var so=document.createElement('source');so.src=f.src;so.type='video/mp4';V.appendChild(so);P.style.display='block';V.load();V.play().catch(function(){})}
 heroPlay.onclick=()=>play(hero);
-close.onclick=()=>{pv.pause();player.style.display='none'};
+document.getElementById('close').onclick=function(){var V=document.getElementById('pv');V.pause();document.getElementById('player').style.display='none'};
 const ROWS=[['Included with Prime',FILMS],['Trending Travel Films',[...FILMS].reverse()],['Hyderabad Stories',FILMS.filter(f=>f.place.includes('Hyderabad'))],['Temples & Sacred Places',FILMS.filter(f=>/Temple|Mantralayam/.test(f.title+f.place))],['Recommended Movies',FILMS.slice(2).concat(FILMS.slice(0,2))]];
 ROWS.filter(r=>r[1].length).forEach(([title,fs])=>{
  const sec=document.createElement('section');sec.className='row';
